@@ -36,7 +36,7 @@
     "step": {
       "init": {
         "title": "Sensorgruppen auswählen",
-        "description": "Gutscheinsensoren schätzen das Bambu-Shop-Guthaben. Die USD-Auszahlung verwendet exklusive Punkte und hat eine Mindestgrenze von 100 USD. Historische Einnahmesensoren sind in dieser Beta nicht verfügbar. Home Assistant entfernt abgewählte Gruppen aus der Entitätenliste. Passe Dashboards und Automationen mit diesen Entitäten an. Kontostatistiken bleiben verfügbar. Private Detail-APIs werden nur auf Wunsch abgefragt. Das Profil liefert weiterhin Guthaben und erhaltene Boosts. Bestehende Installationen bleiben zunächst aktiviert.",
+        "description": "Gutscheinsensoren schätzen das Bambu-Shop-Guthaben. Die USD-Auszahlung verwendet exklusive Punkte und hat eine Mindestgrenze von 100 USD. Home Assistant entfernt abgewählte Gruppen aus der Entitätenliste. Passe Dashboards und Automationen mit diesen Entitäten an. Kontostatistiken bleiben verfügbar. Private Detail-APIs werden nur auf Wunsch abgefragt. Das Profil liefert weiterhin Guthaben und erhaltene Boosts. Bestehende Installationen bleiben zunächst aktiviert.",
         "data": {
           "sensor_view": "Welche Rechensensoren möchtest du verwenden?",
           "private_stats_enabled": "Private Punkte- und Boost-Details abrufen (alle 6 Stunden; bei neuen Konten zunächst aus)"
@@ -315,81 +315,6 @@
           }
         }
       },
-      "income_points_7d": {
-        "name": "Punkte-Einnahmen (7 Tage)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Beschreibung"
-          }
-        },
-        "unit_of_measurement": "Punkte"
-      },
-      "income_money_7d": {
-        "name": "Gutschein-Gegenwert der Einnahmen (7 Tage)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Beschreibung"
-          }
-        }
-      },
-      "income_cash_7d": {
-        "name": "USD-Gegenwert der Einnahmen (7 Tage)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Beschreibung"
-          }
-        }
-      },
-      "income_points_14d": {
-        "name": "Punkte-Einnahmen (14 Tage)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Beschreibung"
-          }
-        },
-        "unit_of_measurement": "Punkte"
-      },
-      "income_money_14d": {
-        "name": "Gutschein-Gegenwert der Einnahmen (14 Tage)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Beschreibung"
-          }
-        }
-      },
-      "income_cash_14d": {
-        "name": "USD-Gegenwert der Einnahmen (14 Tage)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Beschreibung"
-          }
-        }
-      },
-      "income_points_30d": {
-        "name": "Punkte-Einnahmen (30 Tage)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Beschreibung"
-          }
-        },
-        "unit_of_measurement": "Punkte"
-      },
-      "income_money_30d": {
-        "name": "Gutschein-Gegenwert der Einnahmen (30 Tage)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Beschreibung"
-          }
-        }
-      },
-      "income_cash_30d": {
-        "name": "USD-Gegenwert der Einnahmen (30 Tage)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Beschreibung"
-          }
-        }
-      },
       "next_profile_update": {
         "name": "Nächste Profilaktualisierung"
       },
@@ -447,15 +372,6 @@
     "cash_claimable_description": "Rechnerisch beantragbarer Betrag aus den vorhandenen exklusiven Punkten, begrenzt durch den Gesamtpunktestand. Unter 100 USD beträgt er null, pro Antrag höchstens 1.000 USD. MakerWorld prüft den Antrag.",
     "cash_missing_usd_description": "Fehlender USD-Gegenwert bis zum Mindestantrag von 100 USD, unter Berücksichtigung des Gesamtpunktestands.",
     "cash_missing_points_description": "Zusätzlich benötigte Punkte bis zum Mindestantrag von 100 USD. Der Wert wird auf drei Nachkommastellen aufgerundet.",
-    "cash_progress_description": "Fortschritt zur Mindestgrenze von 100 USD, unter Berücksichtigung des Gesamtpunktestands. Die Anzeige endet bei 100 Prozent.",
-    "income_points_7d_description": "Der historische Transaktionsimport ist in dieser Beta deaktiviert.",
-    "income_money_7d_description": "Der historische Transaktionsimport ist in dieser Beta deaktiviert.",
-    "income_cash_7d_description": "Der historische Transaktionsimport ist in dieser Beta deaktiviert.",
-    "income_points_14d_description": "Der historische Transaktionsimport ist in dieser Beta deaktiviert.",
-    "income_money_14d_description": "Der historische Transaktionsimport ist in dieser Beta deaktiviert.",
-    "income_cash_14d_description": "Der historische Transaktionsimport ist in dieser Beta deaktiviert.",
-    "income_points_30d_description": "Der historische Transaktionsimport ist in dieser Beta deaktiviert.",
-    "income_money_30d_description": "Der historische Transaktionsimport ist in dieser Beta deaktiviert.",
-    "income_cash_30d_description": "Der historische Transaktionsimport ist in dieser Beta deaktiviert."
+    "cash_progress_description": "Fortschritt zur Mindestgrenze von 100 USD, unter Berücksichtigung des Gesamtpunktestands. Die Anzeige endet bei 100 Prozent."
   }
 }
