@@ -1,8 +1,6 @@
 """All account statistics exposed as individual sensors."""
 
-from decimal import Decimal, ROUND_DOWN
 from datetime import datetime, timezone
-import time
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription, SensorStateClass
 from homeassistant.helpers.entity import EntityCategory
@@ -12,8 +10,6 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
-from .profile import MakerWorldProfile
-from .transactions import HISTORY_INTERVAL, income_in_window
 from .presentation import sensor_group, show_sensor
 from .rewards import (
     CASH_MAX, CASH_MIN, CASH_RATE, CASH_SENSORS, CASH_SOURCE,
@@ -60,6 +56,10 @@ SENSORS = (
 )
 
 
+# Retired in 0.5.0: transaction-history imports are disabled, so these
+# entities cannot provide reliable values. Remove their old registry entries.
+RETIRED_SENSORS = ["income_points_7d","income_money_7d","income_cash_7d","income_points_14d","income_money_14d","income_cash_14d","income_points_30d","income_money_30d","income_cash_30d"]
+
 async def async_setup_entry(hass, entry, async_add_entities):
     registry = er.async_get(hass)
     prefix = f"{entry.runtime_data.account_id}_"
@@ -67,7 +67,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
         if entity.platform != DOMAIN or not entity.unique_id.startswith(prefix):
             continue
         key = entity.unique_id[len(prefix):]
-        if sensor_group(key) and not show_sensor(key, entry.options):
+        if key in RETIRED_SENSORS or (sensor_group(key) and not show_sensor(key, entry.options)):
             registry.async_remove(entity.entity_id)
     translations = await async_get_translations(hass, hass.config.language, "common", [DOMAIN])
 
@@ -89,14 +89,6 @@ async def async_setup_entry(hass, entry, async_add_entities):
         MakerWorldRewardSensor(entry.runtime_data, key, icon, kind, description_text(key))
         for key, icon, kind in (*REWARD_SENSORS, *CASH_SENSORS)
         if show_sensor(key, entry.options)
-    )
-    async_add_entities(
-        MakerWorldIncomeSensor(
-            entry.runtime_data, days, kind, description_text(f"income_{kind}_{days}d")
-        )
-        for days in (7, 14, 30)
-        for kind in ("points", "money", "cash")
-        if show_sensor(f"income_{kind}_{days}d", entry.options)
     )
     async_add_entities(
         MakerWorldDiagnosticSensor(entry.runtime_data, key, icon)
@@ -247,46 +239,3 @@ class MakerWorldRewardSensor(MakerWorldSensor):
             "estimate": True,
         }
 
-
-class MakerWorldIncomeSensor(MakerWorldRewardSensor):
-    """Rolling income by booking timestamp, with cash and gift-card estimates."""
-
-    def __init__(self, coordinator, days, kind, description_text):
-        super().__init__(coordinator, f"income_{kind}_{days}d", "mdi:chart-line", kind, description_text)
-        self._days = days
-
-    @property
-    def native_value(self):
-        coordinator = self.coordinator
-        if coordinator.income_events is None or coordinator.history_error or time.time() - coordinator.history_synced_at > HISTORY_INTERVAL * 2:
-            return None
-        basis = coordinator.reward_options.get("points_basis", "regular")
-        if self._kind == "cash" or coordinator.reward_options.get("sensor_view") == "cash":
-            basis = "exclusive"
-        points = income_in_window(coordinator.income_events, basis, self._days, time.time())
-        if points is None:
-            return None
-        if self._kind == "cash":
-            return float((points * CASH_RATE).quantize(Decimal("0.01"), rounding=ROUND_DOWN))
-        if self._kind == "money":
-            profile = MakerWorldProfile(points_earned=points, points_income_total=points)
-            return reward_values(profile, coordinator.reward_options).get("reward_earned_value")
-        return float(points)
-
-    @property
-    def extra_state_attributes(self):
-        attributes = dict(super().extra_state_attributes)
-        if self._kind == "cash":
-            attributes.update(currency="USD", usd_per_exclusive_point=float(CASH_RATE), points_basis="exclusive")
-        attributes.update(
-            window_days=self._days,
-            time_basis="transaction_booking_timestamp",
-            history_synced_at=self.coordinator.history_synced_at or None,
-            history_error=self.coordinator.history_error,
-            history_refresh_minutes=HISTORY_INTERVAL // 60,
-            history_cache_persisted=self.coordinator.history_persisted,
-            availability_checked=False,
-        )
-        if self.coordinator.reward_options.get("sensor_view") == "cash":
-            attributes["points_basis"] = "exclusive"
-        return attributes
