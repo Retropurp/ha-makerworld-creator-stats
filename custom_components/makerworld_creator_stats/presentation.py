@@ -4,9 +4,9 @@ VIEWS = ('both', 'gifts', 'cash')
 
 
 def sensor_group(key):
-    if key.startswith(("reward_", "income_money_")):
+    if key.startswith("reward_"):
         return "gifts"
-    if key.startswith(("cash_", "income_cash_")):
+    if key.startswith("cash_"):
         return "cash"
     return None
 
