@@ -70,13 +70,12 @@ class LocalizationTests(unittest.TestCase):
             assignment_value(COMPONENT / "rewards.py", "CASH_SENSORS"),
         )
         expected = {key for group in catalog for key, *_ in group}
-        expected.update(
-            f"income_{kind}_{days}d" for kind in ("points", "money", "cash") for days in (7, 14, 30)
-        )
         states = assignment_value(COMPONENT / "sensor.py", "CONNECTION_STATES")
         for translation in (self.en, self.de):
             sensors = translation["entity"]["sensor"]
             self.assertEqual(set(sensors), expected)
+            self.assertFalse(any(key.startswith("income_") for key in sensors))
+            self.assertFalse(any(key.startswith("income_") for key in translation["common"]))
             self.assertEqual(set(sensors["connection_status"]["state"]), set(states))
             for key, data in sensors.items():
                 self.assertTrue(data["name"].strip())
