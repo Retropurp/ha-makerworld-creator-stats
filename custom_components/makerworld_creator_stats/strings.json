@@ -36,7 +36,7 @@
     "step": {
       "init": {
         "title": "Select sensor groups",
-        "description": "Gift card sensors estimate Bambu store credit. USD cash reward sensors use exclusive points and a USD 100 minimum. Rolling income sensors are unavailable in this beta. Home Assistant removes deselected groups from the entity registry. Update dashboards and automations that use those entities. Account statistics remain available. Private detail endpoints are optional; profile-based balances and received boosts work without them. Existing installations remain enabled unless switched off.",
+        "description": "Gift card sensors estimate Bambu store credit. USD cash reward sensors use exclusive points and a USD 100 minimum. Home Assistant removes deselected groups from the entity registry. Update dashboards and automations that use those entities. Account statistics remain available. Private detail endpoints are optional; profile-based balances and received boosts work without them. Existing installations remain enabled unless switched off.",
         "data": {
           "sensor_view": "Calculated sensor groups",
           "private_stats_enabled": "Fetch private points and boost details (every 6 hours; off for new accounts)"
@@ -315,81 +315,6 @@
           }
         }
       },
-      "income_points_7d": {
-        "name": "Points earned (7 days)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Description"
-          }
-        },
-        "unit_of_measurement": "points"
-      },
-      "income_money_7d": {
-        "name": "Gift card earnings estimate (7 days)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Description"
-          }
-        }
-      },
-      "income_cash_7d": {
-        "name": "USD cash earnings estimate (7 days)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Description"
-          }
-        }
-      },
-      "income_points_14d": {
-        "name": "Points earned (14 days)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Description"
-          }
-        },
-        "unit_of_measurement": "points"
-      },
-      "income_money_14d": {
-        "name": "Gift card earnings estimate (14 days)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Description"
-          }
-        }
-      },
-      "income_cash_14d": {
-        "name": "USD cash earnings estimate (14 days)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Description"
-          }
-        }
-      },
-      "income_points_30d": {
-        "name": "Points earned (30 days)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Description"
-          }
-        },
-        "unit_of_measurement": "points"
-      },
-      "income_money_30d": {
-        "name": "Gift card earnings estimate (30 days)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Description"
-          }
-        }
-      },
-      "income_cash_30d": {
-        "name": "USD cash earnings estimate (30 days)",
-        "state_attributes": {
-          "beschreibung": {
-            "name": "Description"
-          }
-        }
-      },
       "next_profile_update": {
         "name": "Next profile update"
       },
@@ -447,15 +372,6 @@
     "cash_claimable_description": "Estimated claim based on available exclusive points, capped by the total balance. Claims below USD 100 show zero. Each request is capped at USD 1,000 and subject to MakerWorld review.",
     "cash_missing_usd_description": "Estimated amount needed to reach USD 100, taking the total point balance into account.",
     "cash_missing_points_description": "Additional points needed to reach USD 100, rounded up to three decimal places.",
-    "cash_progress_description": "Progress toward the USD 100 minimum, taking the total point balance into account. Capped at 100 percent.",
-    "income_points_7d_description": "Rolling transaction history is disabled in this beta.",
-    "income_money_7d_description": "Rolling transaction history is disabled in this beta.",
-    "income_cash_7d_description": "Rolling transaction history is disabled in this beta.",
-    "income_points_14d_description": "Rolling transaction history is disabled in this beta.",
-    "income_money_14d_description": "Rolling transaction history is disabled in this beta.",
-    "income_cash_14d_description": "Rolling transaction history is disabled in this beta.",
-    "income_points_30d_description": "Rolling transaction history is disabled in this beta.",
-    "income_money_30d_description": "Rolling transaction history is disabled in this beta.",
-    "income_cash_30d_description": "Rolling transaction history is disabled in this beta."
+    "cash_progress_description": "Progress toward the USD 100 minimum, taking the total point balance into account. Capped at 100 percent."
   }
 }
